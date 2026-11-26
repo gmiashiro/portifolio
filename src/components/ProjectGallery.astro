@@ -1,0 +1,104 @@
+---
+import { projetos } from '../data/projetos';
+import '../styles/galeria.css';
+---
+
+<div id="projetos" class="project-gallery" aria-label="Projetos selecionados" data-project-gallery>
+  {projetos.map((projeto, index) => (
+    <section
+      id={`projeto-${projeto.slug}`}
+      class:list={['project-case', `project-case--${index + 1}`]}
+      style={`--project-color: ${projeto.cor}; --project-order: ${index + 1}`}
+      aria-labelledby={`titulo-${projeto.slug}`}
+      data-project-case={projeto.slug}
+    >
+      <div class="project-frame">
+        <span class="project-case-number" aria-hidden="true">PROJETO {String(index + 1).padStart(2, '0')}</span>
+        <div class="project-frame-inner">
+          <span class="project-frame-tick project-frame-tick--top" aria-hidden="true"></span>
+          <span class="project-frame-tick project-frame-tick--bottom" aria-hidden="true"></span>
+          <span class="project-frame-tick project-frame-tick--left" aria-hidden="true"></span>
+          <span class="project-frame-tick project-frame-tick--right" aria-hidden="true"></span>
+
+          <div class="project-media" data-project-media>
+            <img
+              src={projeto.imagem}
+              alt={projeto.alt}
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="800"
+            />
+          </div>
+
+          <div class="project-cover">
+            <p class="project-mark project-reveal">{projeto.marca}</p>
+            <h2 id={`titulo-${projeto.slug}`} class="project-title project-reveal">{projeto.nome}</h2>
+            <p class="project-tags project-reveal">{projeto.tecnologias}</p>
+            <a
+              class="project-button project-reveal"
+              href={`#projeto/${projeto.slug}`}
+              data-open-project={projeto.slug}
+              aria-haspopup="dialog"
+              aria-controls={`detalhes-${projeto.slug}`}
+              aria-label={`Ver projeto ${projeto.nome}`}
+            >
+              <span>Ver projeto</span>
+              <span class="project-button-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+</div>
+
+{projetos.map((projeto, index) => (
+  <dialog
+    id={`detalhes-${projeto.slug}`}
+    class:list={['project-dialog', `project-dialog--${index + 1}`]}
+    style={`--project-color: ${projeto.cor}`}
+    aria-labelledby={`detalhe-titulo-${projeto.slug}`}
+    aria-describedby={`detalhe-descricao-${projeto.slug}`}
+    data-project-dialog={projeto.slug}
+  >
+    <div class="project-blowout" aria-hidden="true" data-project-blowout>
+      <div class="project-blowout-outer"></div>
+      <div class="project-blowout-inner"></div>
+    </div>
+    <div class="project-detail" data-project-detail>
+      <button class="project-back" type="button" data-close-project autofocus>
+        <span aria-hidden="true">←</span>
+        <span>Voltar</span>
+      </button>
+
+      <div class="project-detail-content">
+        <p class="project-detail-number">PROJETO {String(index + 1).padStart(2, '0')}</p>
+        <header class="project-detail-heading">
+          <p class="project-mark">{projeto.marca}</p>
+          <h2 id={`detalhe-titulo-${projeto.slug}`}>{projeto.nome}</h2>
+          <p class="project-tags">{projeto.tecnologias}</p>
+        </header>
+
+        <figure class="project-detail-image">
+          <img src={projeto.imagem} alt={projeto.alt} decoding="async" width="1440" height="960" />
+        </figure>
+
+        <div class="project-detail-description">
+          <p id={`detalhe-descricao-${projeto.slug}`}>{projeto.descricao}</p>
+          {projeto.github && (
+            <a class="project-button" href={projeto.github} target="_blank" rel="noopener noreferrer">
+              <span>Ver código no GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          <button class="project-text-back" type="button" data-close-project>Voltar aos projetos ↑</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+))}
+
+<script>
+  import '../scripts/galeria';
+</script>

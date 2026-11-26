@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-gabriel-miashiro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "overrides": {
+    "astro": {
+      "unifont": "0.7.4"
+    }
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "astro": "6.4.8"
+  }
+}

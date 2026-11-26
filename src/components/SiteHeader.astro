@@ -1,0 +1,39 @@
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="Gabriel Miashiro, início">
+    <span class="monogram" aria-hidden="true">GM</span>
+    <span class="brand-name">Gabriel Miashiro</span>
+  </a>
+  <nav aria-label="Navegação principal">
+    <a class="nav-item nav-projects" href="#projetos">Projetos</a>
+    <button class="nav-item" type="button" id="open-about" aria-haspopup="dialog" aria-controls="sobre">Sobre</button>
+  </nav>
+  <a class="header-github" href="https://github.com/gmiashiro" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+
+<dialog id="sobre" aria-labelledby="about-title" class="about-dialog">
+  <div class="about-top">
+    <span>Sobre</span>
+    <form method="dialog"><button type="submit" class="close-about" autofocus>Fechar <span aria-hidden="true">×</span></button></form>
+  </div>
+  <div class="about-content">
+    <h2 id="about-title">Gabriel<br />Miashiro</h2>
+    <p>Sou desenvolvedor júnior e estudo Engenharia de Software na UniCesumar. Trabalho com C# e Java e desenvolvo aplicações para web e desktop.</p>
+    <p>Já trabalhei com WPF, arquitetura MVC, JavaScript, Ext JS, Spring Boot, JPA, Hibernate, SQL Server e MySQL. Também tenho experiência com testes unitários e equipes que usam Scrum e Kanban.</p>
+    <a href="https://github.com/gmiashiro" target="_blank" rel="noopener noreferrer" class="about-link">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</dialog>
+
+<script>
+  const about = document.querySelector<HTMLDialogElement>('#sobre');
+  const opener = document.querySelector<HTMLButtonElement>('#open-about');
+  if (about && opener) {
+    opener.addEventListener('click', () => about.showModal());
+    about.addEventListener('close', () => opener.focus({ preventScroll: true }));
+    about.addEventListener('click', (event) => {
+      if (event.target !== about) return;
+      const rect = about.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) about.close();
+    });
+  }
+</script>

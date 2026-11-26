@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+
+const ano = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Portfólio de Gabriel Miashiro. Conheça o TimerAtak e os jogos Penas em Fuga e Xadrez Penas em Fuga." />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <title>Gabriel Miashiro — Portfólio de software</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <SiteHeader />
+    <main id="conteudo">
+      <Hero />
+      <ProjectGallery />
+    </main>
+    <footer class="site-footer">
+      <a href="#inicio" aria-label="Gabriel Miashiro, voltar ao início"><span class="monogram">GM</span></a>
+      <small>© {ano} Gabriel Miashiro</small>
+    </footer>
+  </body>
+</html>

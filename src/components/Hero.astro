@@ -1,0 +1,71 @@
+---
+import "../styles/hero.css";
+
+const imagesBase = `${import.meta.env.BASE_URL.replace(/\/+$/, "")}/imagens/`;
+const previews = [
+  { file: "TimerAtak.png", project: "TimerAtak — cronômetro" },
+  { file: "Penas-em-Fuga.png", project: "Penas em Fuga" },
+  { file: "TimerAtak-lista.png", project: "TimerAtak — tickets" },
+  { file: "Xadrez-Penas-em-Fuga.png", project: "Xadrez Penas em Fuga" },
+  { file: "TimerAtak-vincular.png", project: "TimerAtak — vínculo de tickets" },
+  { file: "Penas-em-Fuga.png", project: "Penas em Fuga" },
+];
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <h1 class="hero-title" id="hero-title">
+    <span>ENGENHEIRO</span> <span>DE SOFTWARE</span>
+  </h1>
+
+  <div class="hero-scene" data-hero-carousel>
+    <div class="hero-carousel" aria-hidden="true">
+      {
+        previews.map((preview, index) => (
+          <div
+            class="hero-card"
+            data-carousel-card
+            data-project={preview.project}
+            style={`--card-index: ${index};`}
+          >
+            <img
+              class="hero-card-image"
+              src={`${imagesBase}${preview.file}`}
+              alt=""
+              loading="eager"
+              decoding="async"
+              fetchpriority="low"
+              draggable="false"
+            />
+          </div>
+        ))
+      }
+    </div>
+
+    <img
+      class="hero-portrait"
+      src={`${imagesBase}gabriel-ilustracao-transparente.png`}
+      alt="Ilustração de Gabriel Miashiro com um notebook e uma caneta"
+      width="858"
+      height="1832"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      draggable="false"
+    />
+
+    <p class="hero-label hero-label-languages">C# E JAVA</p>
+    <p class="hero-label hero-label-platforms">WEB E DESKTOP</p>
+    <p class="hero-label hero-label-mobile">C# E JAVA <span>·</span> WEB E DESKTOP</p>
+  </div>
+
+  <a class="hero-explore" href="#projetos" aria-label="Explorar projetos">
+    <span>EXPLORAR</span>
+    <svg viewBox="0 0 24 30" fill="none" aria-hidden="true">
+      <path d="M12 2v24m-8-8 8 8 8-8" />
+    </svg>
+  </a>
+</section>
+
+<script>
+  import "../scripts/carrossel";
+</script>
